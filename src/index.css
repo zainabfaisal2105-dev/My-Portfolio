@@ -1,0 +1,302 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&family=Syne:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&display=swap');
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@plugin "@tailwindcss/typography";
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-card-border: var(--card-border);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --font-sans: 'Outfit', sans-serif;
+  --font-mono: 'Space Mono', monospace;
+  --font-display: 'Syne', sans-serif;
+  --font-hero: 'Fraunces', serif;
+}
+
+@layer base {
+  :root, .theme-neural {
+    --background: #030305;
+    --foreground: #f4f4f5;
+    
+    --card: rgba(10, 10, 15, 0.4);
+    --card-foreground: #ffffff;
+    --card-border: rgba(255, 255, 255, 0.05);
+
+    --primary: #00f0ff;
+    --primary-foreground: #000000;
+
+    --secondary: #b53cff;
+    --secondary-foreground: #ffffff;
+
+    --muted: rgba(255, 255, 255, 0.05);
+    --muted-foreground: rgba(255, 255, 255, 0.6);
+
+    --accent: rgba(0, 240, 255, 0.1);
+    --accent-foreground: #00f0ff;
+
+    --border: rgba(255, 255, 255, 0.1);
+    --input: rgba(255, 255, 255, 0.05);
+    --ring: #00f0ff;
+  }
+
+  .theme-clean {
+    --background: #ffffff;
+    --foreground: #111111;
+    
+    --card: #f8f9fa;
+    --card-foreground: #111111;
+    --card-border: #e5e5e5;
+
+    --primary: #000000;
+    --primary-foreground: #ffffff;
+
+    --secondary: #666666;
+    --secondary-foreground: #ffffff;
+
+    --muted: #f4f4f5;
+    --muted-foreground: #666666;
+
+    --accent: #f0f0f0;
+    --accent-foreground: #000000;
+
+    --border: #e5e5e5;
+    --input: #f4f4f5;
+    --ring: #000000;
+  }
+
+  .theme-y2k {
+    --background: #ffb07c;
+    --foreground: #1c0d02;
+    
+    --card: #ffe8cc;
+    --card-foreground: #1c0d02;
+    --card-border: #1c0d02;
+
+    --primary: #943bc2;
+    --primary-foreground: #ffffff;
+
+    --secondary: #eb96eb;
+    --secondary-foreground: #1c0d02;
+
+    --muted: #fcdab1;
+    --muted-foreground: #604a37;
+
+    --accent: #943bc2;
+    --accent-foreground: #ffffff;
+
+    --border: #1c0d02;
+    --input: #ffffff;
+    --ring: #eb96eb;
+  }
+
+  .theme-y2k body {
+    background-color: #ffb07c;
+    background-image: 
+      linear-gradient(to right, rgba(148, 59, 194, 0.06) 1.5px, transparent 1.5px),
+      linear-gradient(to bottom, rgba(148, 59, 194, 0.06) 1.5px, transparent 1.5px),
+      linear-gradient(180deg, #d2b4ff 0%, #eb96eb 45%, #ffd4b8 100%);
+    background-size: 36px 36px, 36px 36px, 100% 100%;
+    background-attachment: fixed;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+    transition: background-color 0.5s ease, color 0.5s ease;
+  }
+}
+
+/* Base Theme Components */
+.theme-card {
+  background-color: var(--card);
+  color: var(--card-foreground);
+  transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.theme-neural-only {
+  display: none;
+}
+.theme-neural .theme-neural-only {
+  display: block;
+}
+
+.theme-neural .theme-card {
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--card-border);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  border-radius: 16px;
+}
+.theme-neural .theme-card:hover {
+  border-color: rgba(0, 240, 255, 0.3);
+  box-shadow: 0 8px 32px rgba(0, 240, 255, 0.1), inset 0 0 20px rgba(0, 240, 255, 0.05);
+}
+
+.theme-clean .theme-card {
+  border: 1px solid var(--card-border);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+  border-radius: 20px;
+}
+.theme-clean .theme-card:hover {
+  box-shadow: 0 12px 40px rgba(0,0,0,0.08);
+  transform: translateY(-4px);
+}
+
+.theme-y2k .theme-card {
+  border: 2.5px solid #1c0d02;
+  border-radius: 0;
+  box-shadow: 4px 4px 0px #1c0d02;
+}
+
+/* Image Frames */
+.theme-image-frame {
+  transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.theme-neural .theme-image-frame {
+  border-radius: 2rem;
+  border: 1px solid rgba(0, 240, 255, 0.2);
+  background: rgba(10, 10, 15, 0.8);
+  box-shadow: 0 20px 40px -10px rgba(0,0,0,0.8), 0 0 20px rgba(0,240,255,0.05);
+}
+.theme-clean .theme-image-frame {
+  border-radius: 2rem;
+  border: 4px solid var(--background);
+  background: var(--card);
+  box-shadow: 0 20px 40px -10px rgba(0,0,0,0.1);
+}
+.theme-y2k .theme-image-frame {
+  border: 2.5px solid #1c0d02;
+  border-radius: 0;
+  background: #ffe8cc;
+  box-shadow: 4px 4px 0px #1c0d02;
+  padding: 4px;
+}
+.theme-y2k .theme-image-frame img {
+  border-radius: 0;
+  filter: contrast(1.2) grayscale(0.2);
+}
+
+/* Theme Buttons */
+.theme-button {
+  padding: 0.75rem 1.5rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+.theme-neural .theme-button {
+  background: transparent;
+  color: var(--primary);
+  border: 1px solid var(--primary);
+  border-radius: 8px;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  box-shadow: inset 0 0 10px rgba(0, 240, 255, 0.05);
+}
+.theme-neural .theme-button:hover {
+  background: rgba(0, 240, 255, 0.1);
+  box-shadow: inset 0 0 15px rgba(0, 240, 255, 0.2), 0 0 15px rgba(0, 240, 255, 0.2);
+  text-shadow: 0 0 8px rgba(0, 240, 255, 0.5);
+}
+
+.theme-clean .theme-button {
+  background: var(--primary);
+  color: var(--primary-foreground);
+  border-radius: 9999px;
+}
+.theme-clean .theme-button:hover {
+  background: #333333;
+  transform: translateY(-1px);
+}
+
+.theme-y2k .theme-button {
+  background: #c0c0c0;
+  color: #000000;
+  border: 2px solid;
+  border-color: #ffffff #808080 #808080 #ffffff;
+  border-radius: 0;
+  font-family: 'Times New Roman', Times, serif;
+}
+.theme-y2k .theme-button:active {
+  border-color: #808080 #ffffff #ffffff #808080;
+  background: #dfdfdf;
+}
+
+/* Y2K specifics */
+.y2k-window-header {
+  background: linear-gradient(90deg, #943bc2, #eb96eb);
+  color: white;
+  font-weight: bold;
+  padding: 4px 8px;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  display: none;
+  border-bottom: 2px solid #1c0d02;
+}
+.theme-y2k .y2k-window-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Background effects */
+.bg-neural-grid {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size: 50px 50px;
+  mask-image: radial-gradient(circle at center, black 20%, transparent 80%);
+}
+.theme-neural .bg-neural-grid {
+  display: block;
+}
+
+/* Animations */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+.animate-blink {
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
