@@ -55,6 +55,8 @@ when typed the command it would show the show the respective area. It is to be n
 <img width="1528" height="610" alt="WhatsApp Image 2026-07-11 at 11 30 57 PM" src="https://github.com/user-attachments/assets/1367b789-e1c3-4469-a88f-4ffa95d37404" />
 This would showcase all the projects along with the skills used in each
 
+video link 
+https://drive.google.com/file/d/16rh0Iask8BGllHrMs1kWgdKipTAncnMS/view?usp=sharing
 
 
 working link: https://7e966164-3066-4f2c-bb53-36804fe8957b-00-3h9hsbtuxiqyj.sisko.replit.dev/
